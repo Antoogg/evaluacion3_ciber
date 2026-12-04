@@ -28,7 +28,7 @@ pipeline {
                 sh 'docker rm -f zap-scan || true'
                 sh 'docker volume rm zap-wrk || true'
                 sh 'docker volume create zap-wrk'
-                sh 'docker run --name zap-scan --network devsecops-net -v zap-wrk:/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://flask-app:5000/hello?name=test -r reporte_zap.html || true'
+                sh 'docker run -u root --name zap-scan --network devsecops-net -v zap-wrk:/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://flask-app:5000/hello?name=test -r reporte_zap.html || true'
                 sh 'docker cp zap-scan:/zap/wrk/reporte_zap.html . || true'
                 sh 'docker rm -f zap-scan || true'
                 sh 'docker volume rm zap-wrk || true'
