@@ -25,7 +25,10 @@ pipeline {
         }
         stage('Security Test (OWASP ZAP)') {
             steps {
-                sh 'docker run --rm --network devsecops-net -v $(pwd):/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://flask-app:5000/hello?name=test -r reporte_zap.html || true'
+                sh 'docker rm -f zap-scan || true'
+                sh 'docker run --name zap-scan --network devsecops-net ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://flask-app:5000/hello?name=test -r reporte_zap.html || true'
+                sh 'docker cp zap-scan:/zap/wrk/reporte_zap.html . || true'
+                sh 'docker rm -f zap-scan || true'
             }
         }
     }
