@@ -1,0 +1,9 @@
+
+PROJECT_NAME     = "Proyecto DevSecOps OCY1102"
+
+OUTPUT_DIRECTORY = "docs"
+
+RECURSIVE        = YES
+
+GENERATE_LATEX   = NO
+
