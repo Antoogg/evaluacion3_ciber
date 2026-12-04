@@ -1,9 +1,4 @@
-
-PROJECT_NAME     = "Proyecto DevSecOps OCY1102"
-
+PROJECT_NAME     = "Evaluacion 3"
 OUTPUT_DIRECTORY = "docs"
-
 RECURSIVE        = YES
-
 GENERATE_LATEX   = NO
-

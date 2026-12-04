@@ -13,9 +13,9 @@ REQUEST_TIME = Summary('request_processing_seconds', 'Tiempo de procesamiento')
 
 def index():
 
-    """Endpoint raíz de verificación."""
+    """Pagina principal de estado."""
 
-    return "App DevSecOps activa. Prueba /hello?name=TEST"
+    return "App DevSecOps OCY1102 activa. Prueba /hello?name=TEST"
 
 
 @app.route('/hello')
@@ -24,15 +24,7 @@ def index():
 
 def hello():
 
-    """
-
-    Endpoint vulnerable a XSS reflejado para análisis con OWASP ZAP.
-
-    Parámetros: name (str)
-
-    Retorna: str con saludo HTML sin sanitizar
-
-    """
+    """Endpoint vulnerable a XSS reflejado para pruebas con OWASP ZAP."""
 
     name = request.args.get('name', 'Invitado')
 
@@ -43,7 +35,7 @@ def hello():
 
 def metrics():
 
-    """Expone métricas para Prometheus y Grafana."""
+    """Expone metricas para Prometheus y Grafana."""
 
     return generate_latest()
 
